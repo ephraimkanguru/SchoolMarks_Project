@@ -1,0 +1,22 @@
+{% extends "grades/base.html" %}
+{% block content %}
+<form method="get">
+    {{ form.grade.label }}: {{ form.grade }}
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+</form>
+<hr>
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Grade</th>
+        <th>Actions</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.first_name }} {{ student.last_name }}</td>
+        <td>{{ student.grade }}</td>
+        <td><a href="{% url 'enter_marks' student.id %}" class="btn btn-success btn-sm">Enter Marks</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
